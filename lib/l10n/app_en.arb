@@ -1,0 +1,47 @@
+{
+  "@@locale": "en",
+  "appName": "Al Ameed Coffee",
+  "@appName": {
+    "description": "The name of the application"
+  },
+  "loading": "Loading...",
+  "@loading": {
+    "description": "Generic loading text"
+  },
+  "error_generic": "Something went wrong. Please try again.",
+  "@error_generic": {
+    "description": "Generic error message"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Retry button label"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button label"
+  },
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Confirm button label"
+  },
+  "nav_home": "Home",
+  "@nav_home": {
+    "description": "Bottom nav home label"
+  },
+  "nav_profile": "Profile",
+  "@nav_profile": {
+    "description": "Bottom nav profile label"
+  },
+  "auth_sign_in": "Sign In",
+  "@auth_sign_in": {
+    "description": "Sign in button label"
+  },
+  "auth_phone_hint": "Phone Number",
+  "@auth_phone_hint": {
+    "description": "Phone field hint"
+  },
+  "auth_otp_title": "Enter OTP",
+  "@auth_otp_title": {
+    "description": "OTP screen title"
+  }
+}

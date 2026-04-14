@@ -1,0 +1,118 @@
+name: alameed_coffee_mobile_new
+description: "Al Ameed Coffee — Production-ready Flutter application."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # --- State Management & DI ---
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+  hooks_riverpod: ^2.6.1
+  flutter_hooks: ^0.20.5
+
+  # --- UI Utilities ---
+  flutter_svg: ^2.0.17
+
+  # --- Routing ---
+  go_router: ^14.6.3
+
+  # --- Networking ---
+  dio: ^5.8.0+1
+  retrofit: ">=4.6.0 <4.9.0"
+  pretty_dio_logger: ^1.4.0
+
+  # --- Data / Serialisation ---
+  freezed_annotation: ^3.0.0
+  json_annotation: ^4.9.0
+
+  # --- Local Storage ---
+  shared_preferences: ^2.3.4
+  flutter_secure_storage: ^9.2.4
+
+  # --- Functional Programming ---
+  fpdart: ^1.1.0
+
+  # --- Utilities ---
+  equatable: ^2.0.7
+  logger: ^2.5.0
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.8
+  gap: ^3.0.1
+  cached_network_image: ^3.4.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # --- Code Generation ---
+  build_runner: ^2.4.14
+  riverpod_generator: ^2.6.3
+  freezed: ^3.0.0
+  json_serializable: ^6.9.3
+  retrofit_generator: ^9.7.0
+
+  # --- Analysis ---
+  flutter_lints: ^5.0.0
+  custom_lint: ^0.7.5
+  riverpod_lint: ^2.6.3
+
+flutter:
+  uses-material-design: true
+  generate: true               # enables flutter gen-l10n
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/icons/interactive/
+    - assets/icons/brand/
+    - assets/icons/bottom_nav_bar/
+    - assets/animations/
+
+  fonts:
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Rubik-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Rubik-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Rubik-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Rubik-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Rubik-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Rubik-Black.ttf
+          weight: 900
+        - asset: assets/fonts/Rubik-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: assets/fonts/Rubik-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Rubik-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/Rubik-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/Rubik-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: assets/fonts/Rubik-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: assets/fonts/Rubik-BlackItalic.ttf
+          weight: 900
+          style: italic
