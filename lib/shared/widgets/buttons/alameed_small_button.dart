@@ -6,11 +6,11 @@ import 'package:alameed_coffee_mobile_new/core/theme/app_radius.dart';
 import 'package:alameed_coffee_mobile_new/core/theme/app_spacing.dart';
 
 /// Variant colour for small action buttons.
-enum AlamedSmallButtonVariant {
-  /// Alameed brand red — #CC202D.
+enum AlameedSmallButtonVariant {
+  /// Al Ameed brand red — sourced from [AppColors.primary].
   primary,
 
-  /// Experience red — #9E1B32.
+  /// Experience red — deeper red for destructive/experience CTAs.
   experienceRed,
 }
 
@@ -21,36 +21,23 @@ enum AlamedSmallButtonVariant {
 /// - Icon-only: 24×24 or 28×28, radius 16.
 /// - Font: Rubik Regular 12px / 16px lh / +0.12 ls (XS scale).
 /// - Elevated (shadow) variant available.
-///
-/// Usage:
-/// ```dart
-/// AlamedSmallButton(
-///   label: 'Reorder',
-///   iconPath: 'assets/icons/interactive/ic_reorder.svg',
-///   onPressed: _reorder,
-/// )
-/// AlamedSmallButton.iconOnly(
-///   iconPath: 'assets/icons/interactive/ic_trash.svg',
-///   onPressed: _delete,
-/// )
-/// ```
-class AlamedSmallButton extends StatelessWidget {
-  const AlamedSmallButton({
+class AlameedSmallButton extends StatelessWidget {
+  const AlameedSmallButton({
     super.key,
     this.label,
     required this.iconPath,
     this.onPressed,
-    this.variant = AlamedSmallButtonVariant.primary,
+    this.variant = AlameedSmallButtonVariant.primary,
     this.elevated = false,
     this.size = 24,
   });
 
   /// Creates an icon-only variant (no label).
-  const AlamedSmallButton.iconOnly({
+  const AlameedSmallButton.iconOnly({
     super.key,
     required this.iconPath,
     this.onPressed,
-    this.variant = AlamedSmallButtonVariant.primary,
+    this.variant = AlameedSmallButtonVariant.primary,
     this.elevated = false,
     this.size = 24,
   }) : label = null;
@@ -58,7 +45,7 @@ class AlamedSmallButton extends StatelessWidget {
   final String? label;
   final String iconPath;
   final VoidCallback? onPressed;
-  final AlamedSmallButtonVariant variant;
+  final AlameedSmallButtonVariant variant;
 
   /// When true, adds the Figma elevation shadow (blurRadius 8, offset 0,4).
   final bool elevated;
@@ -67,8 +54,8 @@ class AlamedSmallButton extends StatelessWidget {
   final double size;
 
   Color get _color => switch (variant) {
-        AlamedSmallButtonVariant.primary       => const Color(0xFFCC202D),
-        AlamedSmallButtonVariant.experienceRed => const Color(0xFF9E1B32),
+        AlameedSmallButtonVariant.primary       => AppColors.primary,
+        AlameedSmallButtonVariant.experienceRed => AppColors.experienceRed,
       };
 
   List<BoxShadow> get _shadows => elevated
@@ -84,21 +71,21 @@ class AlamedSmallButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool hasLabel = label != null && label!.isNotEmpty;
-    final double iconSize = hasLabel ? 12.0 : (elevated ? size : size);
+    final double iconSize = hasLabel ? 12.0 : size;
 
     return GestureDetector(
       onTap: onPressed,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: _color,
-          borderRadius: AppRadius.lgRadius, // 16px
+          borderRadius: AppRadius.lgRadius,
           boxShadow: _shadows,
         ),
         child: Padding(
           padding: hasLabel
               ? const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.xs,  // 8px
-                  vertical: AppSpacing.xs2,   // 4px
+                  horizontal: AppSpacing.xs,
+                  vertical: AppSpacing.xs2,
                 )
               : EdgeInsets.all((size - iconSize) / 2),
           child: Row(
@@ -114,7 +101,7 @@ class AlamedSmallButton extends StatelessWidget {
                 ),
               ),
               if (hasLabel) ...[
-                const SizedBox(width: AppSpacing.xs2), // 4px
+                const SizedBox(width: AppSpacing.xs2),
                 Text(
                   label!,
                   style: const TextStyle(

@@ -9,6 +9,9 @@ abstract final class AppColors {
   /// Alameed brand red — used for primary actions and brand identity.
   static const Color primary = Color(0xFFCE0E2D);
 
+  /// Darker burgundy-red used for pressed / experience states on primary CTAs.
+  static const Color experienceRed = Color(0xFF9E1B32);
+
   /// Dark grey — used for surfaces and dark UI elements.
   static const Color darkGrey = Color(0xFF2E2F2E);
 

@@ -3,16 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
 import 'package:alameed_coffee_mobile_new/shared/widgets/badges/badges.dart';
 import 'package:alameed_coffee_mobile_new/shared/widgets/buttons/buttons.dart';
-import 'package:alameed_coffee_mobile_new/shared/widgets/controls/alameed_checkbox.dart';
-import 'package:alameed_coffee_mobile_new/shared/widgets/controls/alameed_radio.dart';
-import 'package:alameed_coffee_mobile_new/shared/widgets/controls/alameed_toggle.dart';
+import 'package:alameed_coffee_mobile_new/shared/widgets/controls/controls.dart';
 import 'package:alameed_coffee_mobile_new/shared/widgets/inputs/inputs.dart';
 import 'package:alameed_coffee_mobile_new/shared/widgets/navigation/navigation.dart';
 
 /// Component gallery — live visual showcase for every shared Alameed widget.
 ///
-/// Navigate to `/gallery` to review all design-system components
-/// without needing a full feature integration.
+/// **Dev-only.** Navigate to `/dev/gallery` in debug builds to review the
+/// design-system components without needing a full feature integration.
+/// Must NOT be routable in release builds.
 class ComponentGalleryPage extends StatefulWidget {
   const ComponentGalleryPage({super.key});
 
@@ -94,7 +93,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
         width: double.infinity,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.white,
           borderRadius: BorderRadius.circular(20),
           boxShadow: const [
             BoxShadow(
@@ -169,37 +168,37 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                 // ═══════════════════════════════════════════════════════════
                 // 1. PRIMARY BUTTONS
                 // ═══════════════════════════════════════════════════════════
-                _header('AlamedButton', sub: 'Full-width CTA — filled · outlined · ghost'),
+                _header('AlameedButton', sub: 'Full-width CTA — filled · outlined · ghost'),
                 _card(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _label('FILLED (default)'),
-                      AlamedButton(label: 'Order Now', onPressed: () {}),
+                      AlameedButton(label: 'Order Now', onPressed: () {}),
                       const SizedBox(height: 16),
                       _label('OUTLINED'),
-                      AlamedButton(
+                      AlameedButton(
                         label: 'View Menu',
-                        style: AlamedButtonStyle.outlined,
+                        style: AlameedButtonStyle.outlined,
                         onPressed: () {},
                       ),
                       const SizedBox(height: 16),
                       _label('GHOST'),
-                      AlamedButton(
+                      AlameedButton(
                         label: 'Skip',
-                        style: AlamedButtonStyle.ghost,
+                        style: AlameedButtonStyle.ghost,
                         onPressed: () {},
                       ),
                       const SizedBox(height: 16),
                       _label('EXPERIENCE RED — filled'),
-                      AlamedButton(
+                      AlameedButton(
                         label: 'Redeem',
-                        variant: AlamedButtonVariant.experienceRed,
+                        variant: AlameedButtonVariant.experienceRed,
                         onPressed: () {},
                       ),
                       const SizedBox(height: 16),
                       _label('DISABLED'),
-                      const AlamedButton(label: 'Unavailable', onPressed: null),
+                      const AlameedButton(label: 'Unavailable', onPressed: null),
                     ],
                   ),
                 ),
@@ -211,34 +210,34 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                 // ═══════════════════════════════════════════════════════════
                 _header(
                   'Small & Cursory Buttons',
-                  sub: 'AlamedSmallButton · AlamedCursoryButton',
+                  sub: 'AlameedSmallButton · AlameedCursoryButton',
                 ),
                 _card(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _group('SMALL BUTTON — label + icon', [
-                        AlamedSmallButton(
+                        AlameedSmallButton(
                           label: 'Reorder',
                           iconPath:
                               'assets/icons/interactive/ic_reorder.svg',
                           onPressed: () {},
                         ),
-                        AlamedSmallButton(
+                        AlameedSmallButton(
                           label: 'Reorder',
                           iconPath:
                               'assets/icons/interactive/ic_reorder.svg',
-                          variant: AlamedSmallButtonVariant.experienceRed,
+                          variant: AlameedSmallButtonVariant.experienceRed,
                           onPressed: () {},
                         ),
                       ]),
                       const SizedBox(height: 16),
                       _group('SMALL BUTTON — icon only', [
-                        AlamedSmallButton.iconOnly(
+                        AlameedSmallButton.iconOnly(
                           iconPath: 'assets/icons/interactive/ic_trash.svg',
                           onPressed: () {},
                         ),
-                        AlamedSmallButton.iconOnly(
+                        AlameedSmallButton.iconOnly(
                           iconPath: 'assets/icons/interactive/ic_add.svg',
                           elevated: true,
                           onPressed: () {},
@@ -246,21 +245,21 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                       ]),
                       const SizedBox(height: 16),
                       _group('CURSORY (filter/tag)', [
-                        AlamedCursoryButton(
+                        AlameedCursoryButton(
                           label: 'Hot',
-                          variant: AlamedCursoryButtonVariant.grey,
+                          variant: AlameedCursoryButtonVariant.grey,
                           onPressed: () {},
                         ),
-                        AlamedCursoryButton(
+                        AlameedCursoryButton(
                           label: 'Iced',
-                          variant: AlamedCursoryButtonVariant.dark,
+                          variant: AlameedCursoryButtonVariant.dark,
                           onPressed: () {},
                         ),
-                        const AlamedCursoryButton(
+                        const AlameedCursoryButton(
                           label: 'Blended',
-                          variant: AlamedCursoryButtonVariant.disabled,
+                          variant: AlameedCursoryButtonVariant.disabled,
                         ),
-                        const AlamedCursoryButton.iconOnly(
+                        const AlameedCursoryButton.iconOnly(
                           iconPath:
                               'assets/icons/interactive/ic_arrow_down.svg',
                         ),
@@ -274,29 +273,29 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                 // ═══════════════════════════════════════════════════════════
                 // 3. ICON BUTTONS
                 // ═══════════════════════════════════════════════════════════
-                _header('AlamedIconButton', sub: 'Circular icon buttons — primary · grey · glass'),
+                _header('AlameedIconButton', sub: 'Circular icon buttons — primary · grey · glass'),
                 _card(
                   child: _group('PRIMARY · GREY · GLASS', [
-                    AlamedIconButton(
+                    AlameedIconButton(
                       iconPath:
                           'assets/icons/interactive/ic_favorite_uncheked.svg',
-                      variant: AlamedIconButtonVariant.primary,
+                      variant: AlameedIconButtonVariant.primary,
                       onPressed: () {},
                     ),
-                    AlamedIconButton(
+                    AlameedIconButton(
                       iconPath: 'assets/icons/interactive/ic_like.svg',
-                      variant: AlamedIconButtonVariant.grey,
+                      variant: AlameedIconButtonVariant.grey,
                       onPressed: () {},
                     ),
-                    AlamedIconButton(
+                    AlameedIconButton(
                       iconPath: 'assets/icons/interactive/ic_reorder.svg',
-                      variant: AlamedIconButtonVariant.glass,
+                      variant: AlameedIconButtonVariant.glass,
                       onPressed: () {},
                     ),
                     // Smaller size (32px)
-                    AlamedIconButton(
+                    AlameedIconButton(
                       iconPath: 'assets/icons/interactive/ic_trash.svg',
-                      variant: AlamedIconButtonVariant.grey,
+                      variant: AlameedIconButtonVariant.grey,
                       size: 32,
                       iconSize: 16,
                       onPressed: () {},
@@ -309,31 +308,31 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                 // ═══════════════════════════════════════════════════════════
                 // 4. STEPPER & ADD TO CART
                 // ═══════════════════════════════════════════════════════════
-                _header('Stepper & Add to Cart', sub: 'AlamedStepper · AlamedAddToCartButton'),
+                _header('Stepper & Add to Cart', sub: 'AlameedStepper · AlameedAddToCartButton'),
                 _card(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _group('SM · MD · LG — value: $_qty', [
-                        AlamedStepper(
+                        AlameedStepper(
                           value: _qty,
-                          size: AlamedStepperSize.sm,
+                          size: AlameedStepperSize.sm,
                           onDecrement: () =>
                               setState(() => _qty = (_qty - 1).clamp(1, 99)),
                           onIncrement: () =>
                               setState(() => _qty = (_qty + 1).clamp(1, 99)),
                         ),
-                        AlamedStepper(
+                        AlameedStepper(
                           value: _qty,
-                          size: AlamedStepperSize.md,
+                          size: AlameedStepperSize.md,
                           onDecrement: () =>
                               setState(() => _qty = (_qty - 1).clamp(1, 99)),
                           onIncrement: () =>
                               setState(() => _qty = (_qty + 1).clamp(1, 99)),
                         ),
-                        AlamedStepper(
+                        AlameedStepper(
                           value: _qty,
-                          size: AlamedStepperSize.lg,
+                          size: AlameedStepperSize.lg,
                           onDecrement: () =>
                               setState(() => _qty = (_qty - 1).clamp(1, 99)),
                           onIncrement: () =>
@@ -342,7 +341,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                       ]),
                       const SizedBox(height: 20),
                       _label('ADD TO CART BUTTON'),
-                      AlamedAddToCartButton(
+                      AlameedAddToCartButton(
                         quantity: _qty,
                         price: '4.50 JD',
                         onDecrement: () =>
@@ -362,9 +361,9 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                 // ═══════════════════════════════════════════════════════════
                 // 5. TOGGLE TAB
                 // ═══════════════════════════════════════════════════════════
-                _header('AlamedToggleTab', sub: 'Animated segmented control'),
+                _header('AlameedToggleTab', sub: 'Animated segmented control'),
                 _card(
-                  child: AlamedToggleTab(
+                  child: AlameedToggleTab(
                     tabs: const ['Delivery', 'Pickup', 'Dine-in'],
                     selectedIndex: _toggleTabIndex,
                     onChanged: (i) => setState(() => _toggleTabIndex = i),
@@ -376,42 +375,42 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                 // ═══════════════════════════════════════════════════════════
                 // 6. CONTROLS
                 // ═══════════════════════════════════════════════════════════
-                _header('Controls', sub: 'AlamedRadio · AlamedCheckbox · AlamedToggle'),
+                _header('Controls', sub: 'AlameedRadio · AlameedCheckbox · AlameedToggle'),
                 _card(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _group('RADIO — large / small', [
-                        AlamedRadio<String>(
+                        AlameedRadio<String>(
                           value: 'a',
                           groupValue: _radio,
-                          size: AlamedRadioSize.large,
+                          size: AlameedRadioSize.large,
                           onChanged: (v) =>
                               setState(() => _radio = v ?? _radio),
                         ),
-                        AlamedRadio<String>(
+                        AlameedRadio<String>(
                           value: 'b',
                           groupValue: _radio,
-                          size: AlamedRadioSize.small,
+                          size: AlameedRadioSize.small,
                           onChanged: (v) =>
                               setState(() => _radio = v ?? _radio),
                         ),
-                        AlamedRadio<String>(
+                        AlameedRadio<String>(
                           value: 'c',
                           groupValue: _radio,
-                          size: AlamedRadioSize.large,
+                          size: AlameedRadioSize.large,
                           onChanged: (v) =>
                               setState(() => _radio = v ?? _radio),
                         ),
                       ]),
                       const SizedBox(height: 20),
                       _group('CHECKBOX', [
-                        AlamedCheckbox(
+                        AlameedCheckbox(
                           value: _checkA,
                           onChanged: (v) =>
                               setState(() => _checkA = v ?? false),
                         ),
-                        AlamedCheckbox(
+                        AlameedCheckbox(
                           value: _checkB,
                           onChanged: (v) =>
                               setState(() => _checkB = v ?? false),
@@ -419,11 +418,11 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                       ]),
                       const SizedBox(height: 20),
                       _group('TOGGLE', [
-                        AlamedToggle(
+                        AlameedToggle(
                           value: _toggleA,
                           onChanged: (v) => setState(() => _toggleA = v),
                         ),
-                        AlamedToggle(
+                        AlameedToggle(
                           value: _toggleB,
                           onChanged: (v) => setState(() => _toggleB = v),
                         ),
@@ -438,18 +437,18 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                 // 7. INPUT FIELDS
                 // ═══════════════════════════════════════════════════════════
                 _header('Input Fields',
-                    sub: 'AlamedTextField · AlamedPhoneField'),
+                    sub: 'AlameedTextField · AlameedPhoneField'),
                 _card(
                   child: Column(
                     children: [
-                      AlamedTextField(
+                      AlameedTextField(
                         label: 'First name',
                         hint: 'Add first name',
                         isRequired: true,
                         controller: _nameCtrl,
                       ),
                       const SizedBox(height: 16),
-                      AlamedTextField(
+                      AlameedTextField(
                         label: 'Email',
                         hint: 'you@example.com',
                         controller: _errorCtrl,
@@ -458,14 +457,14 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                             'assets/icons/interactive/ic_arrow_down.svg',
                       ),
                       const SizedBox(height: 16),
-                      const AlamedTextField(
+                      const AlameedTextField(
                         label: 'Notes',
                         hint: 'Any special requests…',
                         maxLines: 3,
                         helperText: 'Optional — max 200 characters',
                       ),
                       const SizedBox(height: 16),
-                      AlamedPhoneField(
+                      AlameedPhoneField(
                         label: 'Mobile number',
                         isRequired: true,
                         controller: _phoneCtrl,
@@ -487,37 +486,37 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _group('FILLED TINT — selected / unselected', [
-                        AlamedBadge(
+                        AlameedBadge(
                           label: 'Selected',
-                          variant: AlamedBadgeVariant.filledTint,
+                          variant: AlameedBadgeVariant.filledTint,
                           isSelected: true,
                           onTap: () {},
                         ),
-                        AlamedBadge(
+                        AlameedBadge(
                           label: 'Unselected',
-                          variant: AlamedBadgeVariant.filledTint,
+                          variant: AlameedBadgeVariant.filledTint,
                           isSelected: false,
                           onTap: () {},
                         ),
                       ]),
                       const SizedBox(height: 14),
                       _group('OUTLINED — selected / unselected', [
-                        AlamedBadge(
+                        AlameedBadge(
                           label: 'Selected',
-                          variant: AlamedBadgeVariant.outlined,
+                          variant: AlameedBadgeVariant.outlined,
                           isSelected: true,
                           onTap: () {},
                         ),
-                        AlamedBadge(
+                        AlameedBadge(
                           label: 'Unselected',
-                          variant: AlamedBadgeVariant.outlined,
+                          variant: AlameedBadgeVariant.outlined,
                           isSelected: false,
                           onTap: () {},
                         ),
                       ]),
                       const SizedBox(height: 14),
                       _label('MENU TAB BAR — solid md (interactive)'),
-                      AlamedBadgeRow(
+                      AlameedBadgeRow(
                         labels: const [
                           'Drinks',
                           'Food',
@@ -526,34 +525,34 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                           'Review',
                         ],
                         selectedIndex: _menuTabIndex,
-                        variant: AlamedBadgeVariant.solid,
-                        size: AlamedBadgeSize.md,
+                        variant: AlameedBadgeVariant.solid,
+                        size: AlameedBadgeSize.md,
                         scrollable: true,
                         onChanged: (i) =>
                             setState(() => _menuTabIndex = i),
                       ),
                       const SizedBox(height: 14),
                       _label('FILTER TAB BAR — outlined sm (interactive)'),
-                      AlamedBadgeRow(
+                      AlameedBadgeRow(
                         labels: const ['All', 'Hot', 'Iced', 'Blended'],
                         selectedIndex: _filterIndex,
-                        variant: AlamedBadgeVariant.outlined,
-                        size: AlamedBadgeSize.sm,
+                        variant: AlameedBadgeVariant.outlined,
+                        size: AlameedBadgeSize.sm,
                         spacing: 8,
                         onChanged: (i) =>
                             setState(() => _filterIndex = i),
                       ),
                       const SizedBox(height: 14),
                       _group('PRIMARY — action CTAs', [
-                        AlamedBadge(
+                        AlameedBadge(
                           label: 'Add filters',
-                          variant: AlamedBadgeVariant.primary,
+                          variant: AlameedBadgeVariant.primary,
                           leadingIconData: Icons.add,
                           onTap: () {},
                         ),
-                        AlamedBadge(
+                        AlameedBadge(
                           label: 'Clear all',
-                          variant: AlamedBadgeVariant.primary,
+                          variant: AlameedBadgeVariant.primary,
                           onTap: () {},
                         ),
                       ]),
@@ -575,10 +574,10 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
                               ]
                             : _chips
                                 .map(
-                                  (chip) => AlamedBadge(
+                                  (chip) => AlameedBadge(
                                     key: ValueKey(chip),
                                     label: chip,
-                                    variant: AlamedBadgeVariant.chip,
+                                    variant: AlameedBadgeVariant.chip,
                                     leadingIconData: Icons.close,
                                     onLeadingTap: () =>
                                         setState(() => _chips.remove(chip)),
@@ -634,7 +633,7 @@ class _ComponentGalleryPageState extends State<ComponentGalleryPage> {
               bottom: 0,
               left: 0,
               right: 0,
-              child: AlamedBottomNavBar(
+              child: AlameedBottomNavBar(
                 currentIndex: _navIndex,
                 onTabChanged: (i) => setState(() => _navIndex = i),
                 onFabTap: () => ScaffoldMessenger.of(context).showSnackBar(

@@ -5,8 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
 
 /// A data class representing a country dialling code entry.
-class AlamedCountry {
-  const AlamedCountry({
+class AlameedCountry {
+  const AlameedCountry({
     required this.dialCode,
     required this.flagAssetPath,
     required this.name,
@@ -21,7 +21,7 @@ class AlamedCountry {
 
 /// Standard Jordan dialling code — the default used in the Figma design.
 /// Set [flagAssetPath] to your flag SVG/PNG once the asset is available.
-const AlamedCountry kJordanCountry = AlamedCountry(
+const AlameedCountry kJordanCountry = AlameedCountry(
   dialCode: '+962',
   flagAssetPath: '', // Asset not yet available — renders blue placeholder.
   name: 'Jordan',
@@ -32,27 +32,8 @@ const AlamedCountry kJordanCountry = AlamedCountry(
 /// Renders a **country code picker** (flag + dial code + chevron) alongside
 /// a **number text field**, both sharing the same 48px height and Figma border
 /// states (default / filled / error).
-///
-/// Specs from Figma:
-/// - Height: 48px, border radius 12px.
-/// - Country picker: 8px padding, flag 24×24, dial code text, rotated arrow.
-/// - Number field: expands to fill remaining width.
-/// - Default border: `#E8E8E8`; Active border: `#D0D1D0`; Error: `#CE0E2D`.
-///
-/// Usage:
-/// ```dart
-/// AlamedPhoneField(
-///   label: 'Mobile number',
-///   hint: 'Add number',
-///   isRequired: true,
-///   selectedCountry: kJordanCountry,
-///   controller: _phoneCtrl,
-///   onCountryTap: _openCountryPicker,
-///   errorText: _phoneError,
-/// )
-/// ```
-class AlamedPhoneField extends StatefulWidget {
-  const AlamedPhoneField({
+class AlameedPhoneField extends StatefulWidget {
+  const AlameedPhoneField({
     super.key,
     this.label,
     this.hint = 'Add number',
@@ -72,7 +53,7 @@ class AlamedPhoneField extends StatefulWidget {
   final String hint;
   final TextEditingController? controller;
   final FocusNode? focusNode;
-  final AlamedCountry selectedCountry;
+  final AlameedCountry selectedCountry;
   final bool isRequired;
   final String? errorText;
   final VoidCallback? onCountryTap;
@@ -82,23 +63,14 @@ class AlamedPhoneField extends StatefulWidget {
   final bool enabled;
 
   @override
-  State<AlamedPhoneField> createState() => _AlamedPhoneFieldState();
+  State<AlameedPhoneField> createState() => _AlameedPhoneFieldState();
 }
 
-class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
+class _AlameedPhoneFieldState extends State<AlameedPhoneField> {
   late final FocusNode _focusNode;
   late final TextEditingController _controller;
   bool _hasFocus = false;
   bool _hasValue = false;
-
-  static const Color _borderDefault = AppColors.grey100;
-  static const Color _borderFilled  = AppColors.grey200;
-  static const Color _borderError   = AppColors.error;
-  static const Color _labelColour   = AppColors.darkGrey;
-  static const Color _hintColour    = AppColors.textTertiary;
-  static const Color _valueColour   = AppColors.darkGrey;
-  static const Color _errorColour   = AppColors.error;
-  static const Color _requiredStar  = AppColors.primary;
 
   static const TextStyle _fieldTextStyle = TextStyle(
     fontFamily: 'Rubik',
@@ -114,7 +86,7 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
     fontSize: 14,
     height: 1.29,
     letterSpacing: 0.14,
-    color: _labelColour,
+    color: AppColors.darkGrey,
   );
 
   @override
@@ -137,9 +109,9 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
   }
 
   Color get _borderColour {
-    if (widget.errorText != null) return _borderError;
-    if (_hasFocus || _hasValue)   return _borderFilled;
-    return _borderDefault;
+    if (widget.errorText != null) return AppColors.error;
+    if (_hasFocus || _hasValue)   return AppColors.grey200;
+    return AppColors.grey100;
   }
 
   @override
@@ -174,7 +146,7 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
                         fontSize: 14,
                         height: 1.29,
                         letterSpacing: 0.14,
-                        color: _requiredStar,
+                        color: AppColors.primary,
                       ),
                     ),
                 ],
@@ -184,9 +156,6 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
         ],
 
         // ── Country picker + Number field row ──────────────────────────────
-        // CrossAxisAlignment.center: children control their own height (48px).
-        // CrossAxisAlignment.stretch was previously causing an infinite-height
-        // constraint error when laid out inside a Column.
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -216,17 +185,17 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
                         Text(
                           widget.selectedCountry.dialCode,
                           style: _fieldTextStyle.copyWith(
-                            color: isError ? _errorColour : _valueColour,
+                            color: isError ? AppColors.error : AppColors.darkGrey,
                           ),
                         ),
                         const SizedBox(width: 4),
-                        // Chevron — ic_arrow_down rotated 0° (points down)
+                        // Chevron — ic_arrow_down
                         SvgPicture.asset(
                           'assets/icons/interactive/ic_arrow_down.svg',
                           width: 16,
                           height: 16,
                           colorFilter: ColorFilter.mode(
-                            isError ? _errorColour : AppColors.textSecondary,
+                            isError ? AppColors.error : AppColors.textSecondary,
                             BlendMode.srcIn,
                           ),
                         ),
@@ -258,7 +227,7 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
                   onChanged: widget.onChanged,
                   onSubmitted: widget.onSubmitted,
                   style: _fieldTextStyle.copyWith(
-                    color: isError ? _errorColour : _valueColour,
+                    color: isError ? AppColors.error : AppColors.darkGrey,
                   ),
                   decoration: InputDecoration(
                     isDense: true,
@@ -270,7 +239,7 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
                     ),
                     hintText: widget.hint,
                     hintStyle: _fieldTextStyle.copyWith(
-                      color: isError ? _errorColour : _hintColour,
+                      color: isError ? AppColors.error : AppColors.textTertiary,
                     ),
                     enabledBorder:      InputBorder.none,
                     focusedBorder:      InputBorder.none,
@@ -284,7 +253,7 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
                             child: Icon(
                               Icons.error_outline_rounded,
                               size: 16,
-                              color: _errorColour,
+                              color: AppColors.error,
                             ),
                           )
                         : null,
@@ -308,7 +277,7 @@ class _AlamedPhoneFieldState extends State<AlamedPhoneField> {
                 fontSize: 12,
                 height: 1.33,
                 letterSpacing: 0.12,
-                color: _errorColour,
+                color: AppColors.error,
               ),
             ),
           ),

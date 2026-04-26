@@ -7,11 +7,11 @@ import 'package:alameed_coffee_mobile_new/core/theme/app_spacing.dart';
 import 'package:alameed_coffee_mobile_new/core/theme/app_text_styles.dart';
 
 /// Visual variant for cursory (filter/tag) buttons.
-enum AlamedCursoryButtonVariant {
-  /// Light grey background (#E8E8E8), secondary text.
+enum AlameedCursoryButtonVariant {
+  /// Light grey background, secondary text.
   grey,
 
-  /// Dark grey background (#2E2F2E), white text.
+  /// Dark grey background, white text.
   dark,
 
   /// Disabled: 40% opacity grey, secondary text.
@@ -20,60 +20,39 @@ enum AlamedCursoryButtonVariant {
 
 /// Small pill-shaped filter or tag button.
 ///
-/// Specs from Figma:
-/// - Padding: horizontal 16px / vertical 4px.
-/// - Border radius: pill (80).
-/// - Height: intrinsic (32px icon-only).
-/// - Font: Rubik Medium 16px.
-///
-/// Three variants: grey, dark, disabled.
-/// Optionally shows a leading SVG icon.
-///
-/// Usage:
-/// ```dart
-/// AlamedCursoryButton(label: 'Check', onPressed: _check)
-/// AlamedCursoryButton(
-///   label: 'Check',
-///   iconPath: 'assets/icons/interactive/ic_check_on.svg',
-///   variant: AlamedCursoryButtonVariant.dark,
-///   onPressed: _check,
-/// )
-/// AlamedCursoryButton.iconOnly(
-///   iconPath: 'assets/icons/interactive/ic_arrow_down.svg',
-/// )
-/// ```
-class AlamedCursoryButton extends StatelessWidget {
-  const AlamedCursoryButton({
+/// Three variants: grey, dark, disabled. Optionally shows a leading SVG icon.
+class AlameedCursoryButton extends StatelessWidget {
+  const AlameedCursoryButton({
     super.key,
     this.label,
     this.iconPath,
     this.onPressed,
-    this.variant = AlamedCursoryButtonVariant.grey,
+    this.variant = AlameedCursoryButtonVariant.grey,
   });
 
   /// Icon-only factory — renders a 32×32 pill with just an icon.
-  const AlamedCursoryButton.iconOnly({
+  const AlameedCursoryButton.iconOnly({
     super.key,
     required this.iconPath,
     this.onPressed,
-    this.variant = AlamedCursoryButtonVariant.grey,
+    this.variant = AlameedCursoryButtonVariant.grey,
   }) : label = null;
 
   final String? label;
   final String? iconPath;
   final VoidCallback? onPressed;
-  final AlamedCursoryButtonVariant variant;
+  final AlameedCursoryButtonVariant variant;
 
   Color get _bgColor => switch (variant) {
-        AlamedCursoryButtonVariant.grey     => AppColors.grey100,
-        AlamedCursoryButtonVariant.dark     => AppColors.darkGrey,
-        AlamedCursoryButtonVariant.disabled => const Color(0x66E8E8E8),
+        AlameedCursoryButtonVariant.grey     => AppColors.grey100,
+        AlameedCursoryButtonVariant.dark     => AppColors.darkGrey,
+        AlameedCursoryButtonVariant.disabled => const Color(0x66E8E8E8),
       };
 
   Color get _textColor => switch (variant) {
-        AlamedCursoryButtonVariant.grey     => AppColors.textSecondary,
-        AlamedCursoryButtonVariant.dark     => AppColors.white,
-        AlamedCursoryButtonVariant.disabled => AppColors.textSecondary,
+        AlameedCursoryButtonVariant.grey     => AppColors.textSecondary,
+        AlameedCursoryButtonVariant.dark     => AppColors.white,
+        AlameedCursoryButtonVariant.disabled => AppColors.textSecondary,
       };
 
   @override
@@ -81,7 +60,7 @@ class AlamedCursoryButton extends StatelessWidget {
     final bool hasLabel = label != null && label!.isNotEmpty;
 
     return GestureDetector(
-      onTap: variant == AlamedCursoryButtonVariant.disabled ? null : onPressed,
+      onTap: variant == AlameedCursoryButtonVariant.disabled ? null : onPressed,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: _bgColor,
@@ -90,12 +69,12 @@ class AlamedCursoryButton extends StatelessWidget {
         child: Padding(
           padding: hasLabel
               ? const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md, // 16px
-                  vertical: AppSpacing.xs2,  // 4px
+                  horizontal: AppSpacing.md,
+                  vertical: AppSpacing.xs2,
                 )
               : const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.xs, // 8px
-                  vertical: AppSpacing.xs,   // 8px → makes 32px icon container
+                  horizontal: AppSpacing.xs,
+                  vertical: AppSpacing.xs,
                 ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -107,7 +86,7 @@ class AlamedCursoryButton extends StatelessWidget {
                   height: 16,
                   colorFilter: ColorFilter.mode(_textColor, BlendMode.srcIn),
                 ),
-                if (hasLabel) const SizedBox(width: AppSpacing.xs), // 8px
+                if (hasLabel) const SizedBox(width: AppSpacing.xs),
               ],
               if (hasLabel)
                 Text(

@@ -8,8 +8,8 @@ import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// A single tappable tab entry — leading SVG icon + label.
-class AlamedNavItem {
-  const AlamedNavItem({
+class AlameedNavItem {
+  const AlameedNavItem({
     required this.label,
     required this.svgAsset,
   });
@@ -22,27 +22,27 @@ class AlamedNavItem {
 
 /// Default 4 tappable tabs.
 /// The centre **Scan** slot is handled by the floating FAB, not a tab item.
-const List<AlamedNavItem> kDefaultNavItems = [
-  AlamedNavItem(
+const List<AlameedNavItem> kDefaultNavItems = [
+  AlameedNavItem(
     label: 'Home',
     svgAsset: 'assets/icons/bottom_nav_bar/ic_home.svg',
   ),
-  AlamedNavItem(
+  AlameedNavItem(
     label: 'Order',
     svgAsset: 'assets/icons/bottom_nav_bar/ic_order.svg',
   ),
-  AlamedNavItem(
+  AlameedNavItem(
     label: 'Rewards',
     svgAsset: 'assets/icons/bottom_nav_bar/ic_rewards.svg',
   ),
-  AlamedNavItem(
+  AlameedNavItem(
     label: 'Tiers',
     svgAsset: 'assets/icons/bottom_nav_bar/ic_tiers.svg',
   ),
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
-// AlamedBottomNavBar
+// AlameedBottomNavBar
 // ─────────────────────────────────────────────────────────────────────────────
 
 /// Al Ameed branded bottom navigation bar — pixel-perfect Figma replica.
@@ -67,8 +67,8 @@ const List<AlamedNavItem> kDefaultNavItems = [
 ///
 /// [currentIndex] maps 0→Home, 1→Order, 2→Rewards, 3→Tiers.
 /// [onFabTap] handles the Scan action independently.
-class AlamedBottomNavBar extends StatelessWidget {
-  const AlamedBottomNavBar({
+class AlameedBottomNavBar extends StatelessWidget {
+  const AlameedBottomNavBar({
     super.key,
     required this.currentIndex,
     required this.onTabChanged,
@@ -88,7 +88,7 @@ class AlamedBottomNavBar extends StatelessWidget {
   final VoidCallback? onFabTap;
 
   /// Exactly 4 nav items  (2 left of Scan + 2 right of Scan).
-  final List<AlamedNavItem> items;
+  final List<AlameedNavItem> items;
 
   /// SVG asset for the FAB icon.
   final String fabSvgAsset;
@@ -109,10 +109,6 @@ class AlamedBottomNavBar extends StatelessWidget {
   // fabTop  (from outer top) = 45 − 27 = 18
   static const double _fabTopFromOuterTop =
       _outerH - _pillBot - _pillH - _fabRise; // = 18 px
-
-  // ── Colour tokens ─────────────────────────────────────────────────────────
-  static const Color _selected = Color(0xFFCC202D); // Primary red
-  static const Color _unselected = Color(0xFF666766); // Secondary grey
 
   @override
   Widget build(BuildContext context) {
@@ -151,8 +147,6 @@ class AlamedBottomNavBar extends StatelessWidget {
               currentIndex: currentIndex,
               onTabChanged: onTabChanged,
               scanLabel: scanLabel,
-              selected: _selected,
-              unselected: _unselected,
             ),
           ),
 
@@ -186,16 +180,12 @@ class _NavPill extends StatelessWidget {
     required this.currentIndex,
     required this.onTabChanged,
     required this.scanLabel,
-    required this.selected,
-    required this.unselected,
   });
 
-  final List<AlamedNavItem> items;
+  final List<AlameedNavItem> items;
   final int currentIndex;
   final ValueChanged<int> onTabChanged;
   final String scanLabel;
-  final Color selected;
-  final Color unselected;
 
   @override
   Widget build(BuildContext context) {
@@ -208,7 +198,7 @@ class _NavPill extends StatelessWidget {
       height: 80,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.white,
         borderRadius: BorderRadius.circular(24),
         boxShadow: const [
           BoxShadow(
@@ -229,17 +219,14 @@ class _NavPill extends StatelessWidget {
           ...leftItems.asMap().entries.map((e) => Expanded(
                 child: _TabSlot(
                   item: e.value,
-                  globalIndex: e.key,
                   isSelected: e.key == currentIndex,
-                  selected: selected,
-                  unselected: unselected,
                   onTap: () => onTabChanged(e.key),
                 ),
               )),
 
           // Centre: Scan label only — the FAB floats above as its visual icon.
           Expanded(
-            child: _ScanSlot(label: scanLabel, colour: unselected),
+            child: _ScanSlot(label: scanLabel),
           ),
 
           // Right tabs: Rewards (2) · Tiers (3)
@@ -248,10 +235,7 @@ class _NavPill extends StatelessWidget {
             return Expanded(
               child: _TabSlot(
                 item: e.value,
-                globalIndex: idx,
                 isSelected: idx == currentIndex,
-                selected: selected,
-                unselected: unselected,
                 onTap: () => onTabChanged(idx),
               ),
             );
@@ -269,23 +253,18 @@ class _NavPill extends StatelessWidget {
 class _TabSlot extends StatelessWidget {
   const _TabSlot({
     required this.item,
-    required this.globalIndex,
     required this.isSelected,
-    required this.selected,
-    required this.unselected,
     required this.onTap,
   });
 
-  final AlamedNavItem item;
-  final int globalIndex;
+  final AlameedNavItem item;
   final bool isSelected;
-  final Color selected;
-  final Color unselected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final Color colour = isSelected ? selected : unselected;
+    final Color colour =
+        isSelected ? AppColors.primary : AppColors.textSecondary;
 
     return GestureDetector(
       onTap: onTap,
@@ -337,10 +316,9 @@ class _TabSlot extends StatelessWidget {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _ScanSlot extends StatelessWidget {
-  const _ScanSlot({required this.label, required this.colour});
+  const _ScanSlot({required this.label});
 
   final String label;
-  final Color colour;
 
   @override
   Widget build(BuildContext context) {
@@ -354,13 +332,13 @@ class _ScanSlot extends StatelessWidget {
           children: [
             Text(
               label,
-              style: TextStyle(
+              style: const TextStyle(
                 fontFamily: 'Rubik',
                 fontWeight: FontWeight.w400,
                 fontSize: 12,
                 height: 1.33,
                 letterSpacing: 0.12,
-                color: colour,
+                color: AppColors.textSecondary,
               ),
             ),
           ],
@@ -394,11 +372,11 @@ class _ScanFab extends StatelessWidget {
         height: size,
         padding: const EdgeInsets.all(8),
         decoration: const BoxDecoration(
-          color: AppColors.primary, // #CC202D
+          color: AppColors.primary,
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-              color: Color(0x33CC202D),
+              color: Color(0x33CE0E2D),
               blurRadius: 16,
               offset: Offset(0, 6),
             ),
@@ -406,7 +384,7 @@ class _ScanFab extends StatelessWidget {
         ),
         child: SvgPicture.asset(
           svgAsset,
-          colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+          colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
         ),
       ),
     );

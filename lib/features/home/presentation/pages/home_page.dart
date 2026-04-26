@@ -4,7 +4,6 @@ import 'package:gap/gap.dart';
 
 import 'package:alameed_coffee_mobile_new/core/extensions/context_extensions.dart';
 import 'package:alameed_coffee_mobile_new/core/routing/app_router.dart';
-import 'package:alameed_coffee_mobile_new/features/auth/presentation/controllers/auth_controller.dart';
 
 /// Placeholder home screen — replace with your actual feature shell.
 class HomePage extends ConsumerWidget {
@@ -15,16 +14,6 @@ class HomePage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Al Ameed Coffee'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout_outlined),
-            tooltip: 'Sign out',
-            onPressed: () async {
-              await ref.read(authControllerProvider.notifier).signOut();
-              if (context.mounted) context.go(AppRoutes.login);
-            },
-          ),
-        ],
       ),
       body: Center(
         child: Column(

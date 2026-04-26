@@ -9,24 +9,12 @@ import 'package:alameed_coffee_mobile_new/shared/widgets/buttons/alameed_stepper
 ///
 /// Specs from Figma:
 /// - Height: 56px, full pill shape.
-/// - Background: brand red (#CC202D), white text.
-/// - Left section: stepper (compact sm size) showing quantity.
-/// - Centre: "Add to cart" label — expands.
-/// - Right: price (e.g. "JOD 4.50") — right-aligned.
-///
-/// Usage:
-/// ```dart
-/// AlamedAddToCartButton(
-///   quantity: _qty,
-///   price: 'JOD 4.50',
-///   onDecrement: () => setState(() => _qty--),
-///   onIncrement: () => setState(() => _qty++),
-///   onPressed: _addToCart,
-///   label: 'Add to cart',
-/// )
-/// ```
-class AlamedAddToCartButton extends StatelessWidget {
-  const AlamedAddToCartButton({
+/// - Background: brand red ([AppColors.primary]), white text.
+/// - Left: stepper (compact sm) showing quantity.
+/// - Centre: label — expands.
+/// - Right: price — right-aligned.
+class AlameedAddToCartButton extends StatelessWidget {
+  const AlameedAddToCartButton({
     super.key,
     required this.quantity,
     required this.price,
@@ -71,20 +59,17 @@ class AlamedAddToCartButton extends StatelessWidget {
             ),
           ],
         ),
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm), // 12px
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
         child: Row(
           children: [
-            // ── Quantity stepper (compact sm) ─────────────────────────────
-            AlamedStepper(
+            AlameedStepper(
               value: quantity,
               onDecrement: onDecrement,
               onIncrement: onIncrement,
-              size: AlamedStepperSize.sm,
+              size: AlameedStepperSize.sm,
               minValue: 1,
             ),
-
-            // ── Label ─────────────────────────────────────────────────────
-            const SizedBox(width: AppSpacing.xs), // 8px
+            const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: isLoading
                   ? const Center(
@@ -103,9 +88,7 @@ class AlamedAddToCartButton extends StatelessWidget {
                       style: _buttonText,
                     ),
             ),
-
-            // ── Price ─────────────────────────────────────────────────────
-            const SizedBox(width: AppSpacing.xs), // 8px
+            const SizedBox(width: AppSpacing.xs),
             Text(
               price,
               textAlign: TextAlign.right,

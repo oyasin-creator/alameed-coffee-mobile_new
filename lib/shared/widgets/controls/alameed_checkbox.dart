@@ -1,24 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
+
 /// A branded checkbox matching the Al Ameed Figma design.
 ///
 /// Specs from Figma:
 /// - Size: 24×24, border radius 4px.
 /// - Unselected: Grey-Tint-40 (#66E8E8E8) bg, 1px grey-100 (#E8E8E8) border.
-/// - Selected: Red (#E51937) fill, radius 4px, white check icon 16×16.
+/// - Selected: brand red fill, radius 4px, white check icon 16×16.
 ///
 /// Behaves like Flutter's [Checkbox] — [value] drives the visual state.
 ///
 /// Usage:
 /// ```dart
-/// AlamedCheckbox(
+/// AlameedCheckbox(
 ///   value: _checked,
 ///   onChanged: (v) => setState(() => _checked = v ?? false),
 /// )
 /// ```
-class AlamedCheckbox extends StatelessWidget {
-  const AlamedCheckbox({
+class AlameedCheckbox extends StatelessWidget {
+  const AlameedCheckbox({
     super.key,
     required this.value,
     required this.onChanged,
@@ -27,10 +29,8 @@ class AlamedCheckbox extends StatelessWidget {
   final bool value;
   final ValueChanged<bool?> onChanged;
 
-  static const Color _redSelected  = Color(0xFFE51937);
-  static const Color _greyBg       = Color(0x66E8E8E8); // Grey-Tint-40
-  static const Color _greyBorder   = Color(0xFFE8E8E8); // Grey-100
-  static const String _checkIcon   = 'assets/icons/interactive/ic_check_on.svg';
+  static const Color _greyBg     = Color(0x66E8E8E8); // Grey-Tint-40
+  static const String _checkIcon = 'assets/icons/interactive/ic_check_on.svg';
 
   @override
   Widget build(BuildContext context) {
@@ -41,11 +41,11 @@ class AlamedCheckbox extends StatelessWidget {
         width: 24,
         height: 24,
         decoration: BoxDecoration(
-          color: value ? _redSelected : _greyBg,
+          color: value ? AppColors.primary : _greyBg,
           borderRadius: BorderRadius.circular(4),
           border: value
               ? null
-              : Border.all(color: _greyBorder),
+              : Border.all(color: AppColors.grey100),
         ),
         child: value
             ? Center(
@@ -54,7 +54,7 @@ class AlamedCheckbox extends StatelessWidget {
                   width: 16,
                   height: 16,
                   colorFilter: const ColorFilter.mode(
-                    Colors.white,
+                    AppColors.white,
                     BlendMode.srcIn,
                   ),
                 ),

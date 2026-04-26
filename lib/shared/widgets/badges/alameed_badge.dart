@@ -3,31 +3,22 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
 
-// ── Local colour constants from Figma (not yet in AppColors) ─────────────────
-/// Experience Red — dark burgundy used for solid-selected tab badges.
-const Color _kExperienceRed = Color(0xFF9E1B32);
-
-/// Brand red for text / tinted selected badges.
-const Color _kRedText = Color(0xFFCC202D);
-
-/// 10-opacity primary tint background.
-const Color _kPrimaryTint = Color(0x19CC202D);
+// ── Local tokens derived from AppColors ──────────────────────────────────────
+/// 10% opacity tint of the brand primary — used for selected filter chips.
+const Color _kPrimaryTint = Color(0x19CE0E2D);
 
 /// Grey tint background — unselected filledTint badge.
 const Color _kGreyTint = Color(0x66E8E8E8);
 
-/// Figma grey-100 border — outlined unselected badge.
-const Color _kGreyBorder = AppColors.grey100;
-
 /// ─────────────────────────────────────────────────────────────────────────────
 /// Badge visual style — controls bg, text colour, and border behaviour.
 /// ─────────────────────────────────────────────────────────────────────────────
-enum AlamedBadgeVariant {
+enum AlameedBadgeVariant {
   /// **Selected** → Primary-Tint-10 bg + red text.
   /// **Unselected** → Grey-Tint-40 bg + dark text.
   filledTint,
 
-  /// **Selected** → Experience-Red (#9E1B32) fill + white text.
+  /// **Selected** → Experience-Red fill + white text.
   /// **Unselected** → Transparent bg + secondary grey text.
   solid,
 
@@ -35,7 +26,7 @@ enum AlamedBadgeVariant {
   /// **Unselected** → 1px grey border, transparent bg + dark text.
   outlined,
 
-  /// Always primary red (#CE0E2D) fill + white text.
+  /// Always brand primary red fill + white text.
   /// Used for action CTAs like "Add filters" / "Clear all".
   primary,
 
@@ -45,7 +36,7 @@ enum AlamedBadgeVariant {
 }
 
 /// Text size tier.
-enum AlamedBadgeSize {
+enum AlameedBadgeSize {
   /// 12px Rubik — tab & filter badges.
   sm,
 
@@ -69,27 +60,12 @@ enum AlamedBadgeSize {
 /// - Height: 32px, border-radius: 20px (16px for `chip`).
 /// - `sm` text: 12px / 1.33 / +0.12; `md` text: 14px / 1.29 / +0.14.
 /// - All use Rubik Regular weight.
-///
-/// Usage:
-/// ```dart
-/// // Tab badge (solid)
-/// AlamedBadge(label: 'Drinks', variant: AlamedBadgeVariant.solid, size: AlamedBadgeSize.md, isSelected: true)
-///
-/// // Filter badge (outlined)
-/// AlamedBadge(label: 'Selected', variant: AlamedBadgeVariant.outlined, isSelected: _selected)
-///
-/// // Action CTA badge
-/// AlamedBadge(label: 'Add filters', variant: AlamedBadgeVariant.primary, leadingSvgPath: 'assets/icons/interactive/ic_add.svg')
-///
-/// // Active filter chip with remove
-/// AlamedBadge(label: 'Coffee', variant: AlamedBadgeVariant.chip, onLeadingTap: () => _remove('Coffee'))
-/// ```
-class AlamedBadge extends StatelessWidget {
-  const AlamedBadge({
+class AlameedBadge extends StatelessWidget {
+  const AlameedBadge({
     super.key,
     required this.label,
-    this.variant = AlamedBadgeVariant.filledTint,
-    this.size = AlamedBadgeSize.sm,
+    this.variant = AlameedBadgeVariant.filledTint,
+    this.size = AlameedBadgeSize.sm,
     this.isSelected = true,
     this.leadingSvgPath,
     this.leadingIconData,
@@ -101,10 +77,10 @@ class AlamedBadge extends StatelessWidget {
   final String label;
 
   /// Visual style variant.
-  final AlamedBadgeVariant variant;
+  final AlameedBadgeVariant variant;
 
   /// Font size tier.
-  final AlamedBadgeSize size;
+  final AlameedBadgeSize size;
 
   /// Drives the visual selected/unselected state.
   /// Ignored for `primary` and `chip` variants (always "selected" look).
@@ -126,27 +102,27 @@ class AlamedBadge extends StatelessWidget {
 
   Color get _backgroundColor {
     return switch (variant) {
-      AlamedBadgeVariant.filledTint => isSelected ? _kPrimaryTint : _kGreyTint,
-      AlamedBadgeVariant.solid      => isSelected ? _kExperienceRed : Colors.transparent,
-      AlamedBadgeVariant.outlined   => isSelected ? _kPrimaryTint : Colors.transparent,
-      AlamedBadgeVariant.primary    => AppColors.primary,
-      AlamedBadgeVariant.chip       => _kPrimaryTint,
+      AlameedBadgeVariant.filledTint => isSelected ? _kPrimaryTint : _kGreyTint,
+      AlameedBadgeVariant.solid      => isSelected ? AppColors.experienceRed : Colors.transparent,
+      AlameedBadgeVariant.outlined   => isSelected ? _kPrimaryTint : Colors.transparent,
+      AlameedBadgeVariant.primary    => AppColors.primary,
+      AlameedBadgeVariant.chip       => _kPrimaryTint,
     };
   }
 
   Color get _textColour {
     return switch (variant) {
-      AlamedBadgeVariant.filledTint => isSelected ? _kRedText : AppColors.darkGrey,
-      AlamedBadgeVariant.solid      => isSelected ? AppColors.white : AppColors.textSecondary,
-      AlamedBadgeVariant.outlined   => isSelected ? _kRedText : AppColors.darkGrey,
-      AlamedBadgeVariant.primary    => AppColors.white,
-      AlamedBadgeVariant.chip       => _kRedText,
+      AlameedBadgeVariant.filledTint => isSelected ? AppColors.primary : AppColors.darkGrey,
+      AlameedBadgeVariant.solid      => isSelected ? AppColors.white : AppColors.textSecondary,
+      AlameedBadgeVariant.outlined   => isSelected ? AppColors.primary : AppColors.darkGrey,
+      AlameedBadgeVariant.primary    => AppColors.white,
+      AlameedBadgeVariant.chip       => AppColors.primary,
     };
   }
 
   Border? get _border {
-    if (variant == AlamedBadgeVariant.outlined && !isSelected) {
-      return Border.all(color: _kGreyBorder);
+    if (variant == AlameedBadgeVariant.outlined && !isSelected) {
+      return Border.all(color: AppColors.grey100);
     }
     return null;
   }
@@ -154,19 +130,19 @@ class AlamedBadge extends StatelessWidget {
   // ── Sizing ──────────────────────────────────────────────────────────────────
 
   double get _borderRadius =>
-      variant == AlamedBadgeVariant.chip ? 16 : 20;
+      variant == AlameedBadgeVariant.chip ? 16 : 20;
 
-  double get _fontSize => size == AlamedBadgeSize.sm ? 12 : 14;
-  double get _lineHeight => size == AlamedBadgeSize.sm ? 1.33 : 1.29;
-  double get _letterSpacing => size == AlamedBadgeSize.sm ? 0.12 : 0.14;
+  double get _fontSize => size == AlameedBadgeSize.sm ? 12 : 14;
+  double get _lineHeight => size == AlameedBadgeSize.sm ? 1.33 : 1.29;
+  double get _letterSpacing => size == AlameedBadgeSize.sm ? 0.12 : 0.14;
 
   EdgeInsets get _padding {
     return switch (variant) {
-      AlamedBadgeVariant.solid  => const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-      AlamedBadgeVariant.chip   => const EdgeInsets.only(top: 4, left: 8, right: 12, bottom: 4),
-      AlamedBadgeVariant.primary when (leadingSvgPath != null || leadingIconData != null)
-                                => const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      _                         => const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      AlameedBadgeVariant.solid  => const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+      AlameedBadgeVariant.chip   => const EdgeInsets.only(top: 4, left: 8, right: 12, bottom: 4),
+      AlameedBadgeVariant.primary when (leadingSvgPath != null || leadingIconData != null)
+                                 => const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      _                          => const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
     };
   }
 
@@ -233,30 +209,18 @@ class AlamedBadge extends StatelessWidget {
 }
 
 /// ─────────────────────────────────────────────────────────────────────────────
-/// A horizontally scrollable row of [AlamedBadge] tab pills.
+/// A horizontally scrollable row of [AlameedBadge] tab pills.
 ///
 /// Renders a non-scrollable `Wrap` by default; set [scrollable] = true for
 /// the overflowing category tabs (Drinks / Food / Ground / Gallery / Review).
-///
-/// Usage:
-/// ```dart
-/// AlamedBadgeRow(
-///   labels: ['Drinks', 'Food', 'Ground', 'Gallery', 'Review'],
-///   selectedIndex: _tab,
-///   onChanged: (i) => setState(() => _tab = i),
-///   variant: AlamedBadgeVariant.solid,
-///   size: AlamedBadgeSize.md,
-///   scrollable: true,
-/// )
-/// ```
-class AlamedBadgeRow extends StatelessWidget {
-  const AlamedBadgeRow({
+class AlameedBadgeRow extends StatelessWidget {
+  const AlameedBadgeRow({
     super.key,
     required this.labels,
     required this.selectedIndex,
     required this.onChanged,
-    this.variant = AlamedBadgeVariant.solid,
-    this.size = AlamedBadgeSize.md,
+    this.variant = AlameedBadgeVariant.solid,
+    this.size = AlameedBadgeSize.md,
     this.spacing = 4,
     this.scrollable = false,
   });
@@ -264,15 +228,15 @@ class AlamedBadgeRow extends StatelessWidget {
   final List<String> labels;
   final int selectedIndex;
   final ValueChanged<int> onChanged;
-  final AlamedBadgeVariant variant;
-  final AlamedBadgeSize size;
+  final AlameedBadgeVariant variant;
+  final AlameedBadgeSize size;
   final double spacing;
   final bool scrollable;
 
   @override
   Widget build(BuildContext context) {
     final badges = labels.asMap().entries.map((e) {
-      return AlamedBadge(
+      return AlameedBadge(
         label: e.value,
         variant: variant,
         size: size,

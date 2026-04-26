@@ -3,26 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
 import 'package:alameed_coffee_mobile_new/core/theme/app_spacing.dart';
 
-/// A segmented 2-tab toggle used for Delivery / Pick Up mode selection.
-///
-/// Specs from Figma:
-/// - Container: height 48, padding 4, radius 24, grey border + tint bg.
-/// - Active pill: brand red (#CC202D), radius 44, white text.
-/// - Inactive pill: transparent, dark grey text.
-/// - Font: Rubik Regular 14px / 1.29 lh / +0.14 ls.
-///
-/// Supports any number of tabs with even widths.
-///
-/// Usage:
-/// ```dart
-/// AlamedToggleTab(
-///   tabs: const ['Delivery', 'Pick Up'],
-///   selectedIndex: _selectedIndex,
-///   onChanged: (i) => setState(() => _selectedIndex = i),
-/// )
-/// ```
-class AlamedToggleTab extends StatelessWidget {
-  const AlamedToggleTab({
+/// A segmented N-tab toggle used for mode selection (e.g. Delivery / Pick Up).
+class AlameedToggleTab extends StatelessWidget {
+  const AlameedToggleTab({
     super.key,
     required this.tabs,
     required this.selectedIndex,
@@ -41,9 +24,9 @@ class AlamedToggleTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 48,
-      padding: const EdgeInsets.all(AppSpacing.xs2), // 4px
+      padding: const EdgeInsets.all(AppSpacing.xs2),
       decoration: BoxDecoration(
-        color: const Color(0x66E8E8E8), // Grey-Tint-40
+        color: const Color(0x66E8E8E8),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.grey100),
       ),
@@ -63,8 +46,8 @@ class AlamedToggleTab extends StatelessWidget {
               ),
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md, // 16px
-                vertical: AppSpacing.xs2,  // 4px
+                horizontal: AppSpacing.md,
+                vertical: AppSpacing.xs2,
               ),
               child: Text(
                 tabs[index],

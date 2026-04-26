@@ -7,11 +7,11 @@ import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
 /// A branded text field matching the Al Ameed Figma design system.
 ///
 /// ## States
-/// | State   | Border colour      | Text colour            |
-/// |---------|-------------------|------------------------|
-/// | Default | `#E8E8E8` grey-100 | `#8F8F8F` tertiary (hint) |
-/// | Filled  | `#D0D1D0` grey-200 | `#2E2F2E` dark primary |
-/// | Error   | `#CE0E2D` brand red | `#CE0E2D` (hint + value) |
+/// | State   | Border colour       | Text colour               |
+/// |---------|---------------------|---------------------------|
+/// | Default | `#E8E8E8` grey-100  | `#8F8F8F` tertiary (hint) |
+/// | Filled  | `#D0D1D0` grey-200  | `#2E2F2E` dark primary    |
+/// | Error   | `#CE0E2D` brand red | `#CE0E2D` (hint + value)  |
 ///
 /// ## Specs (Figma)
 /// - Container height: 48px
@@ -20,19 +20,8 @@ import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
 /// - Label: 14px Regular, Rubik, left 8px offset, bottom 4px gap
 /// - Required asterisk: brand red `#CE0E2D`
 /// - Trailing error icon: 16×16 in 8px padding
-///
-/// Usage:
-/// ```dart
-/// AlamedTextField(
-///   label: 'First name',
-///   hint: 'Add first name',
-///   isRequired: true,
-///   controller: _nameCtrl,
-///   errorText: 'Name is required',
-/// )
-/// ```
-class AlamedTextField extends StatefulWidget {
-  const AlamedTextField({
+class AlameedTextField extends StatefulWidget {
+  const AlameedTextField({
     super.key,
     this.label,
     this.hint,
@@ -100,24 +89,14 @@ class AlamedTextField extends StatefulWidget {
   final bool autocorrect;
 
   @override
-  State<AlamedTextField> createState() => _AlamedTextFieldState();
+  State<AlameedTextField> createState() => _AlameedTextFieldState();
 }
 
-class _AlamedTextFieldState extends State<AlamedTextField> {
+class _AlameedTextFieldState extends State<AlameedTextField> {
   late final FocusNode _focusNode;
   late final TextEditingController _controller;
-  bool _hasFocus  = false;
-  bool _hasValue  = false;
-
-  // ── Figma colour tokens ────────────────────────────────────────────────────
-  static const Color _borderDefault = AppColors.grey100;   // #E8E8E8
-  static const Color _borderFilled  = AppColors.grey200;   // #D0D1D0
-  static const Color _borderError   = AppColors.error;     // #CE0E2D
-  static const Color _labelColour   = AppColors.darkGrey;  // #2E2F2E
-  static const Color _hintColour    = AppColors.textTertiary; // #8F8F8F
-  static const Color _valueColour   = AppColors.darkGrey;  // #2E2F2E
-  static const Color _errorText     = AppColors.error;     // #CE0E2D
-  static const Color _requiredStar  = AppColors.primary;   // #CE0E2D
+  bool _hasFocus = false;
+  bool _hasValue = false;
 
   static const TextStyle _labelStyle = TextStyle(
     fontFamily: 'Rubik',
@@ -125,7 +104,7 @@ class _AlamedTextFieldState extends State<AlamedTextField> {
     fontSize: 14,
     height: 1.29,
     letterSpacing: 0.14,
-    color: _labelColour,
+    color: AppColors.darkGrey,
   );
 
   @override
@@ -151,13 +130,13 @@ class _AlamedTextFieldState extends State<AlamedTextField> {
   }
 
   Color get _borderColour {
-    if (widget.errorText != null) return _borderError;
-    if (_hasFocus || _hasValue)   return _borderFilled;
-    return _borderDefault;
+    if (widget.errorText != null) return AppColors.error;
+    if (_hasFocus || _hasValue)   return AppColors.grey200;
+    return AppColors.grey100;
   }
 
   Color get _activeHintColour =>
-      widget.errorText != null ? _errorText : _hintColour;
+      widget.errorText != null ? AppColors.error : AppColors.textTertiary;
 
   @override
   void dispose() {
@@ -189,7 +168,7 @@ class _AlamedTextFieldState extends State<AlamedTextField> {
                         fontSize: 14,
                         height: 1.29,
                         letterSpacing: 0.14,
-                        color: _requiredStar,
+                        color: AppColors.primary,
                       ),
                     ),
                 ],
@@ -227,7 +206,7 @@ class _AlamedTextFieldState extends State<AlamedTextField> {
               fontSize: 14,
               height: 1.29,
               letterSpacing: 0.14,
-              color: widget.errorText != null ? _errorText : _valueColour,
+              color: widget.errorText != null ? AppColors.error : AppColors.darkGrey,
             ),
             decoration: InputDecoration(
               isDense: true,
@@ -264,7 +243,7 @@ class _AlamedTextFieldState extends State<AlamedTextField> {
                           height: 16,
                           colorFilter: ColorFilter.mode(
                             widget.errorText != null
-                                ? _errorText
+                                ? AppColors.error
                                 : AppColors.textSecondary,
                             BlendMode.srcIn,
                           ),
@@ -291,7 +270,7 @@ class _AlamedTextFieldState extends State<AlamedTextField> {
                 fontSize: 12,
                 height: 1.33,
                 letterSpacing: 0.12,
-                color: _errorText,
+                color: AppColors.error,
               ),
             ),
           ),
@@ -324,7 +303,7 @@ class _AlamedTextFieldState extends State<AlamedTextField> {
         child: Icon(
           Icons.error_outline_rounded,
           size: 16,
-          color: _errorText,
+          color: AppColors.error,
         ),
       );
     }

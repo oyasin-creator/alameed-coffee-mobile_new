@@ -10,17 +10,17 @@ import 'package:alameed_coffee_mobile_new/core/theme/app_colors.dart';
 ///   grey-100 bg (#E8E8E8), 1px grey-200 (#D0D1D0) border, radius 8.
 /// - Thumb: 24×24 circle, shadow (rgba(56,56,98,0.25), blur 4, offset 0 1).
 ///   • Off: white fill + 1px grey-100 border, positioned x=0.
-///   • On:  primary red (#CC202D) fill, no border, positioned x=16 (40-24).
+///   • On:  brand red fill, no border, positioned x=16 (40-24).
 ///
 /// Usage:
 /// ```dart
-/// AlamedToggle(
+/// AlameedToggle(
 ///   value: _enabled,
 ///   onChanged: (v) => setState(() => _enabled = v),
 /// )
 /// ```
-class AlamedToggle extends StatelessWidget {
-  const AlamedToggle({
+class AlameedToggle extends StatelessWidget {
+  const AlameedToggle({
     super.key,
     required this.value,
     required this.onChanged,
@@ -28,12 +28,6 @@ class AlamedToggle extends StatelessWidget {
 
   final bool value;
   final ValueChanged<bool> onChanged;
-
-  static const Color _trackBg     = AppColors.grey100;         // #E8E8E8
-  static const Color _trackBorder = AppColors.grey200;         // #D0D1D0
-  static const Color _thumbOn     = AppColors.primary;         // #CC202D
-  static const Color _thumbOff    = Colors.white;
-  static const Color _thumbBorder = AppColors.grey100;         // #E8E8E8
 
   static const List<BoxShadow> _thumbShadow = [
     BoxShadow(
@@ -76,9 +70,9 @@ class AlamedToggle extends StatelessWidget {
               child: Container(
                 height: _trackH,
                 decoration: BoxDecoration(
-                  color: _trackBg,
+                  color: AppColors.grey100,
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: _trackBorder),
+                  border: Border.all(color: AppColors.grey200),
                 ),
               ),
             ),
@@ -95,10 +89,10 @@ class AlamedToggle extends StatelessWidget {
                 height: _thumbD,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: value ? _thumbOn : _thumbOff,
+                  color: value ? AppColors.primary : AppColors.white,
                   border: value
                       ? null
-                      : Border.all(color: _thumbBorder),
+                      : Border.all(color: AppColors.grey100),
                   boxShadow: _thumbShadow,
                 ),
               ),

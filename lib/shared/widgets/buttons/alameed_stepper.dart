@@ -7,44 +7,25 @@ import 'package:alameed_coffee_mobile_new/core/theme/app_spacing.dart';
 import 'package:alameed_coffee_mobile_new/core/theme/app_text_styles.dart';
 
 /// Size variant for the quantity stepper.
-enum AlamedStepperSize {
+enum AlameedStepperSize {
   /// Compact inline style — transparent background, height 32.
-  /// Used inline inside other components (e.g. cart items).
   sm,
 
-  /// Medium standalone — grey pill, height 40, width 100, shadow.
+  /// Medium standalone — grey pill, height 40, shadow.
   md,
 
-  /// Large standalone — grey pill, height 56, width 120, shadow.
+  /// Large standalone — grey pill, height 56, shadow.
   lg,
 }
 
 /// Quantity stepper — decrement / count / increment.
-///
-/// Specs from Figma:
-/// - [sm]: height 32, padding h8/v18, transparent with grey-40 tint bg,
-///   icons 16×16, count in SizedBox(32).
-/// - [md]: height 40, width 100, grey bg, shadow, icons 20×20.
-/// - [lg]: height 56, width 120, grey bg, shadow, icons 20×20.
-/// - Font: Rubik Medium 16px / 20px lh / -0.08 ls (dark grey text).
-/// - Icons: ic_minus.svg, ic_add.svg.
-///
-/// Usage:
-/// ```dart
-/// AlamedStepper(
-///   value: _qty,
-///   onDecrement: () => setState(() => _qty--),
-///   onIncrement: () => setState(() => _qty++),
-/// )
-/// AlamedStepper(size: AlamedStepperSize.lg, value: _qty, ...)
-/// ```
-class AlamedStepper extends StatelessWidget {
-  const AlamedStepper({
+class AlameedStepper extends StatelessWidget {
+  const AlameedStepper({
     super.key,
     required this.value,
     required this.onDecrement,
     required this.onIncrement,
-    this.size = AlamedStepperSize.md,
+    this.size = AlameedStepperSize.md,
     this.minValue = 1,
     this.maxValue = 99,
   });
@@ -52,7 +33,7 @@ class AlamedStepper extends StatelessWidget {
   final int value;
   final VoidCallback onDecrement;
   final VoidCallback onIncrement;
-  final AlamedStepperSize size;
+  final AlameedStepperSize size;
   final int minValue;
   final int maxValue;
 
@@ -60,30 +41,30 @@ class AlamedStepper extends StatelessWidget {
   static const String _iconAdd   = 'assets/icons/interactive/ic_add.svg';
 
   double get _height => switch (size) {
-        AlamedStepperSize.sm => 32,
-        AlamedStepperSize.md => 40,
-        AlamedStepperSize.lg => 56,
+        AlameedStepperSize.sm => 32,
+        AlameedStepperSize.md => 40,
+        AlameedStepperSize.lg => 56,
       };
 
   double? get _width => switch (size) {
-        AlamedStepperSize.sm => null,    // intrinsic
-        AlamedStepperSize.md => 112,     // 16+16 pad + 20+32+20 content = 104; +8 breathing room
-        AlamedStepperSize.lg => 128,     // same icons, larger container
+        AlameedStepperSize.sm => null,
+        AlameedStepperSize.md => 112,
+        AlameedStepperSize.lg => 128,
       };
 
   double get _iconSize => switch (size) {
-        AlamedStepperSize.sm => 16,
-        AlamedStepperSize.md => 20,
-        AlamedStepperSize.lg => 20,
+        AlameedStepperSize.sm => 16,
+        AlameedStepperSize.md => 20,
+        AlameedStepperSize.lg => 20,
       };
 
   Color get _bgColor => switch (size) {
-        AlamedStepperSize.sm => const Color(0x66E8E8E8), // Grey-Tint-40
-        AlamedStepperSize.md => AppColors.grey100,
-        AlamedStepperSize.lg => AppColors.grey100,
+        AlameedStepperSize.sm => const Color(0x66E8E8E8),
+        AlameedStepperSize.md => AppColors.grey100,
+        AlameedStepperSize.lg => AppColors.grey100,
       };
 
-  List<BoxShadow> get _shadows => size == AlamedStepperSize.sm
+  List<BoxShadow> get _shadows => size == AlameedStepperSize.sm
       ? const []
       : const [
           BoxShadow(
@@ -94,16 +75,16 @@ class AlamedStepper extends StatelessWidget {
         ];
 
   EdgeInsets get _padding => switch (size) {
-        AlamedStepperSize.sm => const EdgeInsets.symmetric(
-            horizontal: AppSpacing.xs,  // 8px
+        AlameedStepperSize.sm => const EdgeInsets.symmetric(
+            horizontal: AppSpacing.xs,
             vertical: 18,
           ),
-        AlamedStepperSize.md => const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,  // 16px
+        AlameedStepperSize.md => const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
             vertical: 18,
           ),
-        AlamedStepperSize.lg => const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,  // 16px
+        AlameedStepperSize.lg => const EdgeInsets.symmetric(
+            horizontal: AppSpacing.md,
             vertical: 18,
           ),
       };
@@ -123,11 +104,10 @@ class AlamedStepper extends StatelessWidget {
         boxShadow: _shadows,
       ),
       child: Row(
-        mainAxisAlignment: size == AlamedStepperSize.sm
+        mainAxisAlignment: size == AlameedStepperSize.sm
             ? MainAxisAlignment.start
             : MainAxisAlignment.spaceBetween,
         children: [
-          // Decrement
           GestureDetector(
             onTap: canDecrement ? onDecrement : null,
             child: SvgPicture.asset(
@@ -142,8 +122,6 @@ class AlamedStepper extends StatelessWidget {
               ),
             ),
           ),
-
-          // Count
           SizedBox(
             width: 32,
             child: Text(
@@ -155,8 +133,6 @@ class AlamedStepper extends StatelessWidget {
               ),
             ),
           ),
-
-          // Increment
           GestureDetector(
             onTap: canIncrement ? onIncrement : null,
             child: SvgPicture.asset(
